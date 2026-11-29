@@ -1,12 +1,12 @@
-# 锦囊匣 · jnbox
+# 锦囊匣（Jnbox）
 
-把业务规则交给 AI Agent，由它通过 `jnbox` 查找可用动作、配置工作流、验证输出和诊断失败。团队在锦囊匣工作台授权账号、核对草稿和运行结果。
+把多渠道数据汇总、跨系统数据同步或系统集成的规则交给 AI Agent，由它通过 `jnbox` 查找可用动作、配置工作流并验证结果。团队在锦囊匣工作台授权账号、核对草稿和运行记录。
 
 Use jnbox to let your AI Agent configure, validate, and troubleshoot business workflows. Jnbox is the official CLI for 锦囊匣, operated by 杭州亮有一计科技有限公司 (Liang You Yi Ji).
 
 [让 Agent 配置订单复核流程 / Try the Agent exercise](https://liangyouyiji.com/help/workflow-formal-run#order-review)
 
-[官网 / Website](https://liangyouyiji.com) · [帮助中心 / Documentation](https://liangyouyiji.com/help) · [安装 / Installation](#install) · [Releases](https://github.com/liangyouyiji-dev/jnbox/releases/latest)
+[锦囊匣（Jnbox）官网 / Official site](https://liangyouyiji.com/) · [平台介绍 / Platform](https://liangyouyiji.com/product) · [jnbox CLI](https://liangyouyiji.com/product/jnbox) · [帮助中心 / Documentation](https://liangyouyiji.com/help) · [安装 / Installation](#install) · [Releases](https://github.com/liangyouyiji-dev/jnbox/releases/latest)
 
 Support: support@liangyouyiji.com
 
@@ -42,6 +42,10 @@ The hosted catalog lists actions with provider test evidence and fixed-version a
 ## 数据汇总、数据同步与系统集成 / Business workflow guides
 
 锦囊匣（Jnbox）是面向企业数据汇总、跨系统数据同步和系统集成的工作流自动化平台。把表单、开放 API、Webhook 或业务表格的处理规则交给 Agent，由它用 jnbox 核对连接器动作、配置流程和验证结果。
+
+- [多渠道数据汇总指南](https://liangyouyiji.com/help/data-aggregation-guide)介绍如何合并表单与广告线索，按来源去重并核对台账。
+- [跨系统数据同步指南](https://liangyouyiji.com/help/data-sync-guide)介绍如何用定时任务或 Webhook 同步 CRM、ERP 与业务表格，以及如何验证更新和重放。
+- [企业系统集成指南](https://liangyouyiji.com/help/system-integration-guide)介绍如何编排 OpenAPI 与 Webhook、处理失败并在目标系统回读结果。
 
 The guides cover data aggregation, scheduled data synchronization, and enterprise system integration, with field mappings, execution results, and destination checks. Lead samples and the scheduled order are synthetic. The OpenAPI case reads the live public GitHub Releases API. For CRM, ERP, advertising, and Feishu integrations, confirm the available actions and account permissions in your own workspace.
 
