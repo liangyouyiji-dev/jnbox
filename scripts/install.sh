@@ -7,7 +7,7 @@
 # 自定义版本 / 安装目录:
 #   JNBOX_VERSION=v0.2.0 INSTALL_DIR=/usr/local/bin curl -fsSL ... | bash
 #
-# 正式版离线安装须同时提供已签名 checksum 的三个 sidecar:
+# 离线模式必须同时提供已签名 checksum 的三个 sidecar:
 #   bash install.sh --from-archive ./jnbox_0.1.0_linux_amd64.tar.gz \
 #     --checksum ./jnbox_0.1.0_checksums.txt \
 #     --signature ./jnbox_0.1.0_checksums.txt.sig \
@@ -25,8 +25,6 @@ CHECKSUM_FROM=""
 SIGNATURE_FROM=""
 CERTIFICATE_FROM=""
 CERTIFICATE_ISSUER="https://token.actions.githubusercontent.com"
-HARMONYOS_VERSION="v7.0.2-harmonyos.1"
-HARMONYOS_ARCHIVE_SHA256="48a82b86286b2828ca7c2b8fc213b373aa98a95cdc8db4795755e43cf9b6d6b1"
 CERTIFICATE_IDENTITY='^https://github\.com/liangyouyiji-dev/jnbox/\.github/workflows/release\.yml@refs/tags/v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$'
 
 while [[ $# -gt 0 ]]; do
@@ -44,7 +42,7 @@ while [[ $# -gt 0 ]]; do
 jnbox installer
 
 环境变量:
-  JNBOX_VERSION    版本 (默认 latest，鸿蒙 ARM64 默认当前预览版)
+  JNBOX_VERSION    版本 (默认 latest)
   INSTALL_DIR        二进制安装目录 (默认 ~/.local/bin)
   JNBOX_SKILL_DIR  自定义 Skill 安装目录（默认同时安装 Claude Code 和 Codex）
 
@@ -53,9 +51,9 @@ jnbox installer
   --install-dir <dir>    二进制安装目录
   --skill-dir <dir>      仅安装到指定 Skill 目录
   --from-archive <path>  离线模式: 从本地 tar.gz/zip 安装
-  --checksum <path>      正式版离线 checksum manifest（必填）
-  --signature <path>     正式版离线 checksum Cosign 签名（必填）
-  --certificate <path>   正式版离线 checksum Cosign 证书（必填）
+  --checksum <path>      离线 checksum manifest（必填）
+  --signature <path>     离线 checksum cosign 签名（必填）
+  --certificate <path>   离线 checksum cosign 证书（必填）
   --no-skill             跳过 Skill 安装
   -h, --help             此帮助
 EOF
@@ -72,21 +70,7 @@ detect_platform() {
   local os arch
   case "$(uname -s)" in
     Darwin)  os=darwin;;
-    HarmonyOS|OpenHarmony|OHOS|HongMeng) os=openharmony;;
-    Linux)
-      os=linux
-      # Some OpenHarmony shells report their Linux kernel as the system name.
-      case "$(uname -o 2>/dev/null || true)" in
-        HarmonyOS|OpenHarmony|OHOS) os=openharmony;;
-        *)
-          if command -v param >/dev/null 2>&1; then
-            case "$(param get const.ohos.fullname 2>/dev/null || true)" in
-              OpenHarmony-*|HarmonyOS-*) os=openharmony;;
-            esac
-          fi
-          ;;
-      esac
-      ;;
+    Linux)   os=linux;;
     MINGW*|MSYS*|CYGWIN*) os=windows;;
     *) err "不支持的 OS: $(uname -s) (Windows 用户请直接下载 zip)";;
   esac
@@ -101,25 +85,12 @@ detect_platform() {
   if [ "$os" = darwin ] && { [ "$arch" = "386" ] || [ "$arch" = "riscv64" ]; }; then
     err "macOS $arch build 没出 (只有 amd64/arm64)"
   fi
-  if [ "$os" = openharmony ] && [ "$arch" != arm64 ]; then
-    err "鸿蒙预览版仅支持 ARM64（当前 ${arch}）"
-  fi
   echo "${os}_${arch}"
 }
 
 PLATFORM="$(detect_platform)"
 OS="${PLATFORM%_*}"
 ARCH="${PLATFORM#*_}"
-
-if [ "$OS" = openharmony ]; then
-  if [ "$VERSION" = latest ]; then
-    VERSION="$HARMONYOS_VERSION"
-  elif [ "v${VERSION#v}" = "$HARMONYOS_VERSION" ]; then
-    VERSION="$HARMONYOS_VERSION"
-  else
-    err "鸿蒙 ARM64 当前提供 $HARMONYOS_VERSION 预览版"
-  fi
-fi
 
 echo "jnbox installer"
 info "platform:    ${PLATFORM}"
@@ -157,17 +128,7 @@ CHECKSUM_PATH="$TMPDIR/$CHECKSUM_NAME"
 SIGNATURE_PATH="$CHECKSUM_PATH.sig"
 CERTIFICATE_PATH="$CHECKSUM_PATH.pem"
 
-if [ "$OS" = openharmony ]; then
-  if [ -n "$ARCHIVE_FROM" ]; then
-    info "[2/5] 读取鸿蒙预览包 $ARCHIVE_FROM"
-    cp "$ARCHIVE_FROM" "$ARCHIVE_PATH"
-  else
-    RELEASE_URL="https://github.com/liangyouyiji-dev/jnbox/releases/download/$HARMONYOS_VERSION"
-    info "[2/5] 下载鸿蒙预览包 $RELEASE_URL/$ARCHIVE_NAME"
-    curl -qfsSL --proto '=https' --proto-redir '=https' --connect-timeout 10 \
-      --max-time 180 "$RELEASE_URL/$ARCHIVE_NAME" -o "$ARCHIVE_PATH" || err "GitHub 鸿蒙预览包下载失败"
-  fi
-elif [ -n "$ARCHIVE_FROM" ]; then
+if [ -n "$ARCHIVE_FROM" ]; then
   info "[2/4] 离线模式: 复制 $ARCHIVE_FROM"
   [ -n "$CHECKSUM_FROM" ] || err "离线安装必须指定 --checksum"
   [ -n "$SIGNATURE_FROM" ] || err "离线安装必须指定 --signature"
@@ -186,28 +147,22 @@ else
   curl -fsSL "${RELEASE_URL}/${CHECKSUM_NAME}.pem" -o "$CERTIFICATE_PATH" || err "下载 checksum 证书失败"
 fi
 
-if [ "$OS" = openharmony ]; then
-  info "[3/5] 校验已发布的 DevEco 开发自签预览包"
-  EXPECTED_SUM="$HARMONYOS_ARCHIVE_SHA256"
-else
-  command -v cosign >/dev/null 2>&1 || err "需要 cosign 验证发布签名，请先安装 cosign"
-  info "[3/5] 验证发布者身份和 archive checksum"
-  cosign verify-blob \
-    --certificate "$CERTIFICATE_PATH" \
-    --signature "$SIGNATURE_PATH" \
-    --certificate-oidc-issuer "$CERTIFICATE_ISSUER" \
-    --certificate-identity-regexp "$CERTIFICATE_IDENTITY" \
-    "$CHECKSUM_PATH" >/dev/null || err "checksum 发布签名或发布者身份无效"
+command -v cosign >/dev/null 2>&1 || err "需要 cosign 验证发布签名，请先安装 cosign"
+info "[3/5] 验证发布者身份和 archive checksum"
+cosign verify-blob \
+  --certificate "$CERTIFICATE_PATH" \
+  --signature "$SIGNATURE_PATH" \
+  --certificate-oidc-issuer "$CERTIFICATE_ISSUER" \
+  --certificate-identity-regexp "$CERTIFICATE_IDENTITY" \
+  "$CHECKSUM_PATH" >/dev/null || err "checksum 发布签名或发布者身份无效"
 
-  EXPECTED_SUM="$(awk -v name="$ARCHIVE_NAME" '{ file=$2; sub(/^\*/, "", file); if (file == name) { print tolower($1); exit } }' "$CHECKSUM_PATH")"
-  [ -n "$EXPECTED_SUM" ] || err "checksum manifest 中找不到 $ARCHIVE_NAME"
-fi
+EXPECTED_SUM="$(awk -v name="$ARCHIVE_NAME" '{ file=$2; sub(/^\*/, "", file); if (file == name) { print tolower($1); exit } }' "$CHECKSUM_PATH")"
+[ -n "$EXPECTED_SUM" ] || err "checksum manifest 中找不到 $ARCHIVE_NAME"
 if command -v sha256sum >/dev/null 2>&1; then
-  ACTUAL_SUM="$(sha256sum "$ARCHIVE_PATH")"
+  ACTUAL_SUM="$(sha256sum "$ARCHIVE_PATH" | awk '{print tolower($1)}')"
 else
-  ACTUAL_SUM="$(shasum -a 256 "$ARCHIVE_PATH")"
+  ACTUAL_SUM="$(shasum -a 256 "$ARCHIVE_PATH" | awk '{print tolower($1)}')"
 fi
-ACTUAL_SUM="${ACTUAL_SUM%%[[:space:]]*}"
 [ "$ACTUAL_SUM" = "$EXPECTED_SUM" ] || err "archive checksum 不匹配"
 
 info "[4/5] 解压 + 安装到 $INSTALL_DIR"
@@ -219,23 +174,20 @@ else
 fi
 
 # 找到 jnbox 二进制 (无论是 root 还是 子目录)
-if [ "$OS" = openharmony ]; then
-  BIN_PATH="$TMPDIR/jnbox-${HARMONYOS_VERSION#v}-dev-signed"
-else
-  BIN_PATH="$(find "$TMPDIR" -type f \( -name 'jnbox' -o -name 'jnbox.exe' \) 2>/dev/null | head -1)"
-fi
+BIN_PATH="$(find "$TMPDIR" -type f \( -name 'jnbox' -o -name 'jnbox.exe' \) 2>/dev/null | head -1)"
 
-[ -f "$BIN_PATH" ] || err "解压后找不到 jnbox 二进制"
+[ -z "$BIN_PATH" ] && err "解压后找不到 jnbox 二进制"
 
 # 签名只能证明制品来源；安装前还必须校验版本坐标和命令合同能力，
 # 防止同一 SemVer 下安装协议不兼容或缺少构建身份的旧二进制。
 VERIFY_HOME="$TMPDIR/verify-home"
 mkdir -p "$VERIFY_HOME"
-VERIFY_ARGS=(version --verify-artifact --expected-version "$VERSION_NO_V" --require-contract schema/v1 --format raw)
-if [ "$OS" != openharmony ]; then
-  VERIFY_ARGS+=(--require-clean)
-fi
-if ! HOME="$VERIFY_HOME" JNBOX_DISABLE_ERROR_REPORT=1 "$BIN_PATH" "${VERIFY_ARGS[@]}" >/dev/null; then
+if ! HOME="$VERIFY_HOME" JNBOX_DISABLE_ERROR_REPORT=1 "$BIN_PATH" version \
+  --verify-artifact \
+  --expected-version "$VERSION_NO_V" \
+  --require-contract schema/v1 \
+  --require-clean \
+  --format raw >/dev/null; then
   err "artifact build identity/contract profile invalid; refuse installation"
 fi
 
@@ -248,7 +200,12 @@ chmod +x "$INSTALL_TMP"
 # Warm and verify the exact installation inode before the atomic rename. On
 # managed macOS hosts, first execution of a new Mach-O inode may spend seconds
 # in provenance/EDR scanning; doing it here keeps the first user command fast.
-if ! HOME="$VERIFY_HOME" JNBOX_DISABLE_ERROR_REPORT=1 "$INSTALL_TMP" "${VERIFY_ARGS[@]}" >/dev/null; then
+if ! HOME="$VERIFY_HOME" JNBOX_DISABLE_ERROR_REPORT=1 "$INSTALL_TMP" version \
+  --verify-artifact \
+  --expected-version "$VERSION_NO_V" \
+  --require-contract schema/v1 \
+  --require-clean \
+  --format raw >/dev/null; then
   rm -f "$INSTALL_TMP"
   err "installed artifact build identity/contract profile invalid; refuse installation"
 fi
@@ -295,19 +252,11 @@ EOF
     ;;
 esac
 
-if [ "$OS" = openharmony ]; then
-  info "鸿蒙预览版需在支持 DevEco 开发自签的 HiShell 环境运行。"
-  info "鸿蒙预览版更新请重新运行此安装脚本。"
-  UPDATE_HINT=""
-else
-  UPDATE_HINT="  jnbox version --check                 # 检查更新"
-fi
-
 cat <<EOF
 快速上手:
   jnbox status                          # 检查 BE 是否在线
   jnbox whoami                          # 当前身份
-${UPDATE_HINT}
+  jnbox version --check                 # 检查更新
   jnbox --help                          # 子命令一览
 
 文档: https://github.com/${REPO_OWNER}/${REPO_NAME}
