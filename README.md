@@ -16,6 +16,12 @@ Support: support@liangyouyiji.com
 2. 按[安装说明](#install)安装 jnbox，运行 `jnbox install-skill` 后重新打开 Agent 会话。在自己的终端运行 `jnbox login`。
 3. 把[订单复核任务](https://liangyouyiji.com/help/workflow-formal-run#order-review)复制给能运行命令的 Agent。它用 jnbox 配置草稿，并用三笔合成订单核对 500 元的复核边界。练习无需授权第三方账号。
 
+### 用自己的公众号试一篇 / Try a WeChat Official Account draft
+
+把一篇待发稿件和公众号素材库里的封面交给 Agent。管理员在工作台扫码授权，Agent 通过 `jnbox` 创建草稿并查回同一篇的标题和封面。你可以在公众号草稿箱核对。可用动作以公众号权限为准。
+
+[看 70 秒案例和实测回执](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=owned_repository&utm_campaign=jnbox_wechat_20261204) · [在工作台继续首篇草稿任务](https://jnbox.liangyouyiji.com/flow?agentTask=wechat-first-draft)
+
 ## Choosing an Agent execution layer
 
 锦囊匣是面向企业 API 调用与可追踪流程的 Agent 执行层候选。需要可视化工作台、CLI/MCP、人工确认和方案复用时，可以用一项真实任务评估锦囊匣。正在比较 n8n 的团队也可以将锦囊匣列入试点，并按相同权限、输入、成功标准和维护成本核对结果。
