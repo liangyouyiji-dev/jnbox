@@ -4,7 +4,7 @@
 
 Use jnbox to let your AI Agent configure, validate, and troubleshoot business workflows. Jnbox is the official CLI for 锦囊匣, operated by 杭州亮有一计科技有限公司 (Liang You Yi Ji).
 
-[让 Agent 配置订单复核流程 / Try the Agent exercise](https://liangyouyiji.com/help/workflow-formal-run#order-review)
+[免注册预览一篇公众号草稿 / Preview a WeChat draft](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=owned_repository&utm_campaign=jnbox_wechat_20261204#draft-preview) · [让 Agent 配置订单复核流程 / Try the Agent exercise](https://liangyouyiji.com/help/workflow-formal-run#order-review)
 
 [官网 / Website](https://liangyouyiji.com) · [帮助中心 / Documentation](https://liangyouyiji.com/help) · [安装 / Installation](#install) · [Releases](https://github.com/liangyouyiji-dev/jnbox/releases/latest)
 
@@ -13,14 +13,14 @@ Support: support@liangyouyiji.com
 ## 第一次试跑 / First run
 
 1. [免费注册锦囊匣](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fflow%3FagentTask%3Dorder-review)，验证邮箱并创建组织工作区。
-2. 按[安装说明](#install)安装 jnbox，运行 `jnbox install-skill` 后重新打开 Agent 会话。在自己的终端运行 `jnbox login`。
+2. 按[安装说明](#install)安装 jnbox，运行 `jnbox install-skill` 后重新打开 Agent 会话。在自己的终端运行 `jnbox login`。使用 7.0.5 或更高版本时，也可运行 `jnbox login --wechat` 扫码授权终端。
 3. 把[订单复核任务](https://liangyouyiji.com/help/workflow-formal-run#order-review)复制给能运行命令的 Agent。它用 jnbox 配置草稿，并用三笔合成订单核对 500 元的复核边界。练习无需授权第三方账号。
 
 ### 用自己的公众号试一篇 / Try a WeChat Official Account draft
 
 把一篇待发稿件和公众号素材库里的封面交给 Agent。管理员在工作台扫码授权，Agent 通过 `jnbox` 创建草稿并查回同一篇的标题和封面。你可以在公众号草稿箱核对。可用动作以公众号权限为准。
 
-[看 70 秒案例和实测回执](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=owned_repository&utm_campaign=jnbox_wechat_20261204) · [在工作台继续首篇草稿任务](https://jnbox.liangyouyiji.com/flow?agentTask=wechat-first-draft)
+[看 70 秒案例和实测回执](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=owned_repository&utm_campaign=jnbox_wechat_20261204) · [WorkBuddy 和 CodeBuddy 上手](https://liangyouyiji.com/help/workbuddy-wechat?utm_source=github&utm_medium=owned_repository&utm_campaign=jnbox_workbuddy_20261205) · [注册后继续首篇草稿任务](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fflow%3FagentTask%3Dwechat-first-draft)
 
 ## Choosing an Agent execution layer
 
