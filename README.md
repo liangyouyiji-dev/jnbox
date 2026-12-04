@@ -9,7 +9,7 @@ Use jnbox to let your AI Agent configure, validate, and troubleshoot business wo
 | [免注册预览一篇公众号草稿 / Preview a WeChat draft](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=owned_repository&utm_campaign=first_business_task#draft-preview) | 先改示例稿并复制任务。公众号管理员授权后，Agent 可建草稿并查回标题和封面。 |
 | [查看六条公众号留言的待审结果 / Review six sample comments](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=owned_repository&utm_campaign=first_business_task#comment-review) | 查看原留言、拟回复和资料依据，选择一批脱敏留言预约试做。 |
 | [试做一封外贸询盘 / Try a sample RFQ](https://liangyouyiji.com/help/email-attachment-automation?utm_source=github&utm_medium=owned_repository&utm_campaign=first_business_task#inquiry-trial) | 用合成邮件核对数量、待确认交期和英文回复草稿，再决定是否试接邮箱。 |
-| [核对两路销售线索怎样合并入账 / Verify a two-source lead ledger](https://liangyouyiji.com/help/data-aggregation-guide?utm_source=github&utm_medium=owned_repository&utm_campaign=first_business_task#verified-multichannel-ledger) | 用表单和广告两个合成来源核对去重和回读。 |
+| [核对两路销售线索怎样合并入账 / Verify a two-source lead ledger](https://liangyouyiji.com/help/data-aggregation-guide?utm_source=github&utm_medium=owned_repository&utm_campaign=first_business_task#verified-multichannel-ledger) · [用 CSV 试做入库](https://github.com/liangyouyiji-dev/jnbox-skills/blob/75958a960d5f357201a4276d61c979774b462eee/examples/sales-lead-solution-rehearsal.md) | 用表单和广告两个合成来源核对去重和回读。 |
 
 [让 Agent 配置订单复核流程 / Try the Agent exercise](https://liangyouyiji.com/help/workflow-formal-run#order-review)
 
