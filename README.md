@@ -8,6 +8,8 @@ Use jnbox to let your AI Agent configure, validate, and troubleshoot business wo
 
 [官网 / Website](https://liangyouyiji.com) · [帮助中心 / Documentation](https://liangyouyiji.com/help) · [安装 / Installation](#install) · [Releases](https://github.com/liangyouyiji-dev/jnbox/releases/latest)
 
+[从 GitHub 导入锦囊匣 Agent Skill / Import the Agent Skill](https://github.com/liangyouyiji-dev/jnbox-skills/tree/main/skills/jnbox)
+
 Support: support@liangyouyiji.com
 
 ## 第一次试跑 / First run
