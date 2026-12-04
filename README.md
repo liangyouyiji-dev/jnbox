@@ -140,6 +140,8 @@ Upgrade with `brew upgrade liangyouyiji-dev/tap/jnbox`. Run `jnbox install-skill
 
 ### npm
 
+The npm channel and [signed GitHub releases](https://github.com/liangyouyiji-dev/jnbox/releases/latest) publish independently. For terminal WeChat login (`jnbox login --wechat`), check `npm view @liangyouyiji/jnbox version` for 7.0.5 or later. If npm is still on an earlier version, use the Homebrew command above on macOS or Linux, or the signed GitHub ZIP on Windows.
+
 With Node.js 18 or later on macOS, Linux, or Windows, install the [official npm package](https://www.npmjs.com/package/@liangyouyiji/jnbox). npm selects the package for your operating system and CPU architecture.
 
 ```sh
