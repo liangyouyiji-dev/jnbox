@@ -1,0 +1,37 @@
+name: 首次试用反馈 / First task feedback
+description: 告诉锦囊匣团队你在试做什么，以及卡在哪一步。
+title: "首次试用 / First task: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此反馈发布在公开仓库。请用合成数据或脱敏描述，勿附令牌、真实业务邮件原文或联系人资料。
+        This is a public issue. Use a synthetic example or a redacted description.
+
+        可以[私下预约协助实施](https://liangyouyiji.com/contact?utm_source=github&utm_medium=issue_form&utm_campaign=assisted_trial)。我们可以一起确定输入、审核人和第一条运行的验收结果。
+  - type: dropdown
+    id: scenario
+    attributes:
+      label: 业务任务 / Business task
+      options:
+        - 公众号草稿或留言 / WeChat drafts or comment review
+        - 邮件或外贸询盘 / Email or RFQ review
+        - 线索合并及交接 / Lead aggregation and handoff
+        - CLI 或 MCP 接入 / CLI or MCP setup
+        - 其他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 想核对什么结果 / Expected outcome
+      placeholder: "例如：销售能按 BOM 原始行号找到待核对的型号和数量。"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: 卡在哪一步，页面显示了什么 / Step and observed result
+      description: 可写明试用页、使用的 Agent 或 CLI 版本，以及可公开的错误提示。
+    validations:
+      required: true

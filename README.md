@@ -190,4 +190,4 @@ Version checks and upgrades work before you sign in. Set their output preference
 
 Default credentials are stored in `~/.jnbox/credentials.yaml`. On first use, jnbox moves an existing default configuration to `~/.jnbox` if the new directory is absent. Use `JNBOX_CONFIG_DIR` with an absolute path for a separate login. To read the signed-in tenant name from a script, use the `tenantName` field in the JSON login result.
 
-For bugs or installation questions, open an issue without credentials, tokens or personal data.
+[反馈首次试用或安装问题 / Share first-task or installation feedback](https://github.com/liangyouyiji-dev/jnbox/issues/new/choose). Use a synthetic example or redacted details in public. [预约协助实施 / Request implementation help](https://liangyouyiji.com/contact?utm_source=github&utm_medium=cli_readme&utm_campaign=assisted_trial).

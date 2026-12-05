@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 公众号运营试做 / WeChat pilot
+    url: https://liangyouyiji.com/contact?service=wechat-draft&utm_source=github&utm_medium=issue_chooser&utm_campaign=assisted_trial
+    about: 一起配置账号授权和草稿核对，陪编辑验收一篇。
+  - name: 外贸询盘试做 / RFQ pilot
+    url: https://liangyouyiji.com/contact?service=export-inquiry&utm_source=github&utm_medium=issue_chooser&utm_campaign=assisted_trial
+    about: 一起配置邮件转发、字段映射及人工复核，陪销售验收一封。
+  - name: 线索交接试做 / Lead handoff pilot
+    url: https://liangyouyiji.com/contact?service=lead-handoff&utm_source=github&utm_medium=issue_chooser&utm_campaign=assisted_trial
+    about: 用选定的表单或邮箱验证字段、重复判断和导出交接。
