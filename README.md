@@ -118,6 +118,14 @@ The CLI does not grant access by installation. The public CLI connects to https:
 
 This repository contains installation tooling and binary releases. Application source code is maintained privately. GitHub's automatically generated “Source code” archives contain only this distribution repository; download the platform archive to install jnbox.
 
+## 通过 MCP 接入 / Connect over MCP
+
+Agent 可调用工作区已开放的同步工具，团队在锦囊匣工作台核对运行结果。第一次接入，可先让 Agent 列出授权工具，再选一个可核对结果的只读查询。
+
+[注册并打开 MCP 接入页 / Create a workspace and open MCP setup](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fmcp&utm_source=github&utm_medium=cli_readme&utm_campaign=mcp_connect) · [已有账号，打开接入页](https://jnbox.liangyouyiji.com/mcp) · [MCP 配置和权限说明](https://liangyouyiji.com/help/mcp?utm_source=github&utm_medium=cli_readme&utm_campaign=mcp_connect)
+
+Use a Streamable HTTP client that supports custom headers. Copy the endpoint from your workbench and create a dedicated personal access token (PAT) with the `mcp:tools` scope. In your client, keep the token in its credential store and set the `Authorization` header to `Bearer <your PAT>`. List the tools your workspace exposes before calling one. The [server manifest](server.json) provides the hosted endpoint and header requirements for clients that import MCP Registry format.
+
 ## Install
 
 Install [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) first (the release verification flow uses Cosign 2.6.0). Then download and inspect the installer:

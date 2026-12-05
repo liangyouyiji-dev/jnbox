@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.liangyouyiji-dev/jnbox",
+  "title": "Jnbox (锦囊匣)",
+  "description": "Run approved workflow tools from an AI agent and check the results in the Jnbox workbench.",
+  "websiteUrl": "https://liangyouyiji.com/help/mcp?utm_source=mcp_registry&utm_medium=directory&utm_campaign=mcp_connect",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.liangyouyiji.com/api/v1/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your Jnbox personal access token with the mcp:tools scope.",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "Bearer pat_xxx"
+        }
+      ]
+    }
+  ]
+}
