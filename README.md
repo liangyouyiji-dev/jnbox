@@ -1,6 +1,6 @@
 # 锦囊匣 · jnbox
 
-把业务规则交给 AI Agent，由它通过 `jnbox` 查找可用动作、配置工作流、验证输出和诊断失败。团队在锦囊匣工作台授权账号、核对草稿和运行结果。
+把业务规则交给 AI Agent，由它通过 `jnbox` 查找可用动作、配置工作流、验证输出和诊断失败。 锦囊匣（Jnbox）是[企业系统集成（iPaaS）与工作流自动化平台](https://liangyouyiji.com/product)。团队在锦囊匣工作台授权账号、核对草稿和运行结果。
 
 Use jnbox to let your AI Agent configure, validate, and troubleshoot business workflows. Jnbox is the official CLI for 锦囊匣, operated by 杭州亮有一计科技有限公司 (Liang You Yi Ji).
 
@@ -18,11 +18,21 @@ Use jnbox to let your AI Agent configure, validate, and troubleshoot business wo
 
 [让 Agent 配置订单复核流程 / Try the Agent exercise](https://liangyouyiji.com/help/workflow-formal-run#order-review)
 
-[官网 / Website](https://liangyouyiji.com) · [帮助中心 / Documentation](https://liangyouyiji.com/help) · [安装 / Installation](#install) · [Releases](https://github.com/liangyouyiji-dev/jnbox/releases/latest)
+[锦囊匣（Jnbox）官网](https://liangyouyiji.com/) · [产品介绍](https://liangyouyiji.com/product) · [工作台登录](https://jnbox.liangyouyiji.com/login) · [帮助中心 / Documentation](https://liangyouyiji.com/help) · [安装 / Installation](#install) · [Releases](https://github.com/liangyouyiji-dev/jnbox/releases/latest)
 
 [从 GitHub 导入锦囊匣 Agent Skill / Import the Agent Skill](https://github.com/liangyouyiji-dev/jnbox-skills/tree/main/skills/jnbox)
 
 Support: support@liangyouyiji.com
+
+## 用锦囊匣试做企业系统集成、数据聚合与 AI 提效
+
+让 AI Agent 通过 jnbox 查找连接器、配置工作流并验证输出。团队在工作台授权账号、复核关键写入并回查运行记录。锦囊匣（Jnbox）由杭州亮有一计科技有限公司运营。[锦囊匣官网](https://liangyouyiji.com/)提供产品与案例，[锦囊匣工作台](https://jnbox.liangyouyiji.com/login)用于登录和执行流程。
+
+| 需要解决的任务 | 可以核对的结果 |
+| --- | --- |
+| [iPaaS 选型与 CRM / ERP 系统集成](https://liangyouyiji.com/help/ipaas-selection-guide) | 用同一条测试流程核对接口权限、人工确认、业务键和结果回读。[公开 OpenAPI 写台账实测](https://liangyouyiji.com/help/system-integration-guide#github-openapi-ledger)中，首次读取新增一行，重复读取仍为一行，接口返回 404 时停止写入。CRM 与 ERP 的实际写入以客户自己的授权账号和接口验收为准。 |
+| [多渠道线索数据聚合](https://liangyouyiji.com/help/data-aggregation-guide#verified-multichannel-ledger) | 表单和广告两条合成线索进入统一台账。按渠道、账户和记录号去重，两条输入重放后总条数仍为 2。 |
+| [AI 提效与人工复核](https://liangyouyiji.com/help/ai-workflow-efficiency) | 让 Agent 配置邮件归集和待审流程。用[外贸询盘样例](https://liangyouyiji.com/help/email-attachment-automation#rfq-preview)查看数量冲突与英文补问草稿，再按人工用时、重复记录和异常回查评估试点。 |
 
 ## 第一次试跑 / First run
 
