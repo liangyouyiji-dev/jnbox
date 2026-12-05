@@ -4,6 +4,10 @@
 
 Use jnbox to let your AI Agent configure, validate, and troubleshoot business workflows. Jnbox is the official CLI for 锦囊匣, operated by 杭州亮有一计科技有限公司 (Liang You Yi Ji).
 
+[线索收集 / Lead collection](https://liangyouyiji.com/help/email-collection?utm_source=github&utm_medium=cli_readme&utm_campaign=lead_collection) · [公众号发稿与留言 / WeChat publishing and comments](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=cli_readme&utm_campaign=wechat_publishing_comments)
+
+收集线索时，Agent 通过 jnbox 汇集邮箱来件和授权采集的渠道数据，销售在工作台核对来源与待跟进项。运营可以先试一个公众号，交给 Agent 准备稿件和留言待审记录，再按账号权限确认发布或回复。
+
 | 业务任务 / Try a task | 先核对什么 |
 | --- | --- |
 | [免注册预览一篇公众号草稿 / Preview a WeChat draft](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=owned_repository&utm_campaign=first_business_task#draft-preview) | 先改示例稿并复制任务。公众号管理员授权后，Agent 可建草稿并查回标题和封面。 |
