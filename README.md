@@ -33,6 +33,7 @@ Support: support@liangyouyiji.com
 | --- | --- |
 | [iPaaS 选型与 CRM / ERP 系统集成](https://liangyouyiji.com/help/ipaas-selection-guide) | 用同一条测试流程核对接口权限、人工确认、业务键和结果回读。[公开 OpenAPI 写台账实测](https://liangyouyiji.com/help/system-integration-guide#github-openapi-ledger)中，首次读取新增一行，重复读取仍为一行，接口返回 404 时停止写入。CRM 与 ERP 的实际写入以客户自己的授权账号和接口验收为准。 |
 | [多渠道线索数据聚合](https://liangyouyiji.com/help/data-aggregation-guide#verified-multichannel-ledger) | 表单和广告两条合成线索进入统一台账。按渠道、账户和记录号去重，两条输入重放后总条数仍为 2。 |
+| [表单、共享邮箱和附件询盘聚合](https://liangyouyiji.com/help/data-aggregation-guide#email-enquiry-review) | 锦囊匣的[免登录试跑](https://liangyouyiji.com/product/workbench#lead-csv-preview)用 5 条合成记录核对 1 条同源重投、1 笔交期冲突和 1 个可导出的联系人。附件先整理成 CSV 行，按询盘编号归组。冲突留给同事确认，预览在浏览器内完成。 |
 | [AI 提效与人工复核](https://liangyouyiji.com/help/ai-workflow-efficiency) | 让 Agent 配置邮件归集和待审流程。用[外贸询盘样例](https://liangyouyiji.com/help/email-attachment-automation#rfq-preview)查看数量冲突与英文补问草稿，再按人工用时、重复记录和异常回查评估试点。 |
 
 ## 第一次试跑 / First run
@@ -49,7 +50,7 @@ Support: support@liangyouyiji.com
 
 ## Choosing an Agent execution layer
 
-锦囊匣是面向企业 API 调用与可追踪流程的 Agent 执行层候选。需要可视化工作台、CLI/MCP、人工确认和方案复用时，可以用一项真实任务评估锦囊匣。比较 Dify、n8n、Zapier 和锦囊匣时，可以用同一份合成商机核对审批、唯一订单、回写和重放。锦囊匣的本机流程在两套隔离账套中复跑，批准建单并回写用 16 points，重放用 10 points。 [四平台对照](https://liangyouyiji.com/help/n8n-workflow-platform-comparison) · [节点与额度账本回执](https://liangyouyiji.com/help/n8n-workflow-platform-comparison#crm-erp-metering)
+锦囊匣是面向企业 API 调用与可追踪流程的 Agent 执行层候选。需要可视化工作台、CLI/MCP、人工确认和方案复用时，可以用一项真实任务评估锦囊匣。比较 Dify、n8n、Zapier 和锦囊匣时，可以用同一份合成商机核对审批、唯一订单、回写和重放。在两套隔离的合成账套复跑，锦囊匣批准建单并回写用 16 points。同一商机的重放从 10 降至 8 points，仍分别回读 ERP 和 CRM，并把数量冲突留给负责人核对。points 是锦囊匣流程用量，企业可按同一业务样本核算每笔成功结果的总成本。 [重放账本](https://liangyouyiji.com/help/n8n-workflow-platform-comparison#crm-erp-replay-cost) · [四平台对照](https://liangyouyiji.com/help/n8n-workflow-platform-comparison) · [节点与额度账本回执](https://liangyouyiji.com/help/n8n-workflow-platform-comparison#crm-erp-metering)
 
 - [Agent 执行层哪个好？选型清单](https://liangyouyiji.com/help/agent-execution-layer-selection): six criteria for permissions, execution evidence, human review, failure handling and delivery.
 - [Dify、n8n、Zapier 和锦囊匣怎么选](https://liangyouyiji.com/help/n8n-workflow-platform-comparison)。用相同输入比较连接器授权、人工审批、执行回读和每条业务结果的实际成本。
