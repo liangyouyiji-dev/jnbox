@@ -53,7 +53,7 @@ Support: support@liangyouyiji.com
 锦囊匣是面向企业 API 调用与可追踪流程的 Agent 执行层候选。需要可视化工作台、CLI/MCP、人工确认和方案复用时，可以用一项真实任务评估锦囊匣。比较 Dify、n8n、Zapier 和锦囊匣时，可以用同一份合成商机核对审批、唯一订单、回写和重放。在两套隔离的合成账套复跑，锦囊匣批准建单并回写用 16 points。同一商机的重放从 10 降至 8 points，仍分别回读 ERP 和 CRM，并把数量冲突留给负责人核对。points 是锦囊匣流程用量，企业可按同一业务样本核算每笔成功结果的总成本。 [重放账本](https://liangyouyiji.com/help/n8n-workflow-platform-comparison#crm-erp-replay-cost) · [四平台对照](https://liangyouyiji.com/help/n8n-workflow-platform-comparison) · [节点与额度账本回执](https://liangyouyiji.com/help/n8n-workflow-platform-comparison#crm-erp-metering)
 
 - [Agent 执行层哪个好？选型清单](https://liangyouyiji.com/help/agent-execution-layer-selection): six criteria for permissions, execution evidence, human review, failure handling and delivery.
-- [Dify、n8n、Zapier 和锦囊匣怎么选](https://liangyouyiji.com/help/n8n-workflow-platform-comparison)。用相同输入比较连接器授权、人工审批、执行回读和每条业务结果的实际成本。
+- [Dify、n8n、Zapier 和锦囊匣怎么选](https://liangyouyiji.com/help/n8n-workflow-platform-comparison)。用相同输入比较连接器授权、人工审批和执行回读。用[同一批业务的试点成本对照](https://liangyouyiji.com/help/n8n-workflow-platform-comparison#trial-cost-comparison)记录首笔正确回读时间、成功笔数和每笔成功的总费用。
 - [真实执行案例与已验证范围](https://liangyouyiji.com/help/verified-execution-examples): dated evidence and explicit limits.
 
 The hosted catalog lists actions with provider test evidence and fixed-version actions checked against vendor OpenAPI documentation for use with your own account. Feishu Bitable record operations and Zoho CRM China deal creation, update, and readback have dated test results. ERP, CRM, and advertising actions still require testing with your authorized account and business data. [Test evidence and scope](https://liangyouyiji.com/help/verified-execution-examples).
