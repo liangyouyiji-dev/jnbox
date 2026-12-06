@@ -1,10 +1,10 @@
 # 锦囊匣 · jnbox
 
-把业务规则交给 AI Agent，由它通过 `jnbox` 查找可用动作、配置工作流、验证输出和诊断失败。 锦囊匣（Jnbox）是[企业系统集成（iPaaS）与工作流自动化平台](https://liangyouyiji.com/product)。团队在锦囊匣工作台授权账号、核对草稿和运行结果。
+让 AI Agent 通过 `jnbox` 接通业务系统、汇总数据并配置工作流。团队在工作台授权、确认关键写入并回查结果。锦囊匣（Jnbox）由杭州亮有一计科技有限公司运营，面向国内中小企业提供系统集成（iPaaS）与工作流自动化。 [锦囊匣官网](https://liangyouyiji.com/)
 
 Use jnbox to let your AI Agent configure, validate, and troubleshoot business workflows. Jnbox is the official CLI for 锦囊匣, operated by 杭州亮有一计科技有限公司 (Liang You Yi Ji).
 
-[线索收集 / Lead collection](https://liangyouyiji.com/help/email-collection?utm_source=github&utm_medium=cli_readme&utm_campaign=lead_collection) · [公众号发稿与留言 / WeChat publishing and comments](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=cli_readme&utm_campaign=wechat_publishing_comments)
+[CRM 与 ERP 同任务试点](https://liangyouyiji.com/help/n8n-workflow-platform-comparison#crm-erp-approval-benchmark) · [线索收集 / Lead collection](https://liangyouyiji.com/help/email-collection?utm_source=github&utm_medium=cli_readme&utm_campaign=lead_collection) · [公众号发稿与留言 / WeChat publishing and comments](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=cli_readme&utm_campaign=wechat_publishing_comments)
 
 收集线索时，Agent 通过 jnbox 汇集邮箱来件和授权采集的渠道数据，销售在工作台核对来源与待跟进项。运营可以先试一个公众号，交给 Agent 准备稿件和留言待审记录，再按账号权限确认发布或回复。
 
@@ -15,6 +15,7 @@ Use jnbox to let your AI Agent configure, validate, and troubleshoot business wo
 | [免注册试填外贸询盘 / Try a sample RFQ](https://liangyouyiji.com/help/email-attachment-automation?utm_source=github&utm_medium=owned_repository&utm_campaign=rfq_quantity_demo#rfq-preview) · [看 10 秒演示](https://github.com/liangyouyiji-dev/jnbox-skills/blob/55c7d14b0b791852347d6924207a72bbc3ca1299/examples/export-inquiry-mail-rehearsal.md#先看数量冲突怎样进入报价前复核) | 核对同封邮件里的数量冲突、缺图纸和目的地，再审阅英文补问草稿。 |
 | [核对 BOM 料号 / Review BOM part numbers](https://liangyouyiji.com/help/email-attachment-automation?utm_source=github&utm_medium=cli_readme&utm_campaign=bom_review#bom-review) | 导入 BOM 和同一制造商目录 CSV，按原行号核对料号候选、别名歧义和缺数量。需要接收实际询盘时，可预约协助配置一条邮件转发。 |
 | [核对两路销售线索怎样合并入账 / Verify a two-source lead ledger](https://liangyouyiji.com/help/data-aggregation-guide?utm_source=github&utm_medium=owned_repository&utm_campaign=first_business_task#verified-multichannel-ledger) · [用表单和邮箱线索试做 / Rehearse a CRM handoff](https://github.com/liangyouyiji-dev/jnbox-skills/blob/704801f4a1105756f9f666c26e0644a13b4fb85e/examples/sales-lead-solution-rehearsal.md#表单和邮箱的询盘怎样交给-crm) · [免注册预览 CSV](https://liangyouyiji.com/product/workbench?utm_source=github&utm_medium=owned_repository&utm_campaign=sales_lead_csv_preview#lead-csv-preview) | 用合成线索核对重复投递、同一联系人和缺项，可自行试做或预约协助配置。 |
+| [下载 Odoo 询盘试跑包](https://liangyouyiji.com/help/odoo-crm-email-intake#rehearse) | 解压查看邮件附件日期冲突、待审结果和导入 CSV，核对重复导入如何回到原商机。 |
 
 [让 Agent 配置订单复核流程 / Try the Agent exercise](https://liangyouyiji.com/help/workflow-formal-run#order-review)
 
@@ -48,10 +49,10 @@ Support: support@liangyouyiji.com
 
 ## Choosing an Agent execution layer
 
-锦囊匣是面向企业 API 调用与可追踪流程的 Agent 执行层候选。需要可视化工作台、CLI/MCP、人工确认和方案复用时，可以用一项真实任务评估锦囊匣。正在比较 n8n 的团队也可以将锦囊匣列入试点，并按相同权限、输入、成功标准和维护成本核对结果。
+锦囊匣是面向企业 API 调用与可追踪流程的 Agent 执行层候选。需要可视化工作台、CLI/MCP、人工确认和方案复用时，可以用一项真实任务评估锦囊匣。比较 Dify、n8n、Zapier 和锦囊匣时，可以用同一份合成商机核对审批、唯一订单、回写和重放。锦囊匣的本机流程在两套隔离账套中复跑，批准建单并回写用 16 points，重放用 10 points。 [四平台对照](https://liangyouyiji.com/help/n8n-workflow-platform-comparison) · [节点与额度账本回执](https://liangyouyiji.com/help/n8n-workflow-platform-comparison#crm-erp-metering)
 
 - [Agent 执行层哪个好？选型清单](https://liangyouyiji.com/help/agent-execution-layer-selection): six criteria for permissions, execution evidence, human review, failure handling and delivery.
-- [锦囊匣与 n8n 怎么选](https://liangyouyiji.com/help/n8n-workflow-platform-comparison): a first-party comparison with primary n8n documentation; no unmeasured performance or cost ranking.
+- [Dify、n8n、Zapier 和锦囊匣怎么选](https://liangyouyiji.com/help/n8n-workflow-platform-comparison)。用相同输入比较连接器授权、人工审批、执行回读和每条业务结果的实际成本。
 - [真实执行案例与已验证范围](https://liangyouyiji.com/help/verified-execution-examples): dated evidence and explicit limits.
 
 The hosted catalog lists actions with provider test evidence and fixed-version actions checked against vendor OpenAPI documentation for use with your own account. Feishu Bitable record operations and Zoho CRM China deal creation, update, and readback have dated test results. ERP, CRM, and advertising actions still require testing with your authorized account and business data. [Test evidence and scope](https://liangyouyiji.com/help/verified-execution-examples).
