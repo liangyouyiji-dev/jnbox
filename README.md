@@ -1,8 +1,10 @@
-# 锦囊匣 · jnbox
+# Jnbox（锦囊匣）
 
-让 AI Agent 通过 `jnbox` 接通业务系统、汇总数据并配置工作流。团队在工作台授权、确认关键写入并回查结果。锦囊匣（Jnbox）由杭州亮有一计科技有限公司运营，面向国内中小企业提供系统集成（iPaaS）与工作流自动化。 [锦囊匣官网](https://liangyouyiji.com/)
+让 AI Agent 通过 `jnbox` 把业务数据写入钉钉、CRM 等企业系统。团队在工作台确认关键变更，回查原系统的处理结果。锦囊匣（Jnbox）由杭州亮有一计科技有限公司运营。[官网](https://liangyouyiji.com/)
 
-Use jnbox to let your AI Agent configure, validate, and troubleshoot business workflows. Jnbox is the official CLI for 锦囊匣, operated by 杭州亮有一计科技有限公司 (Liang You Yi Ji).
+Jnbox lets AI agents write to enterprise systems such as DingTalk and CRM apps. Teams approve critical changes and verify the results in the workbench. This repository provides the official CLI and signed releases.
+
+**[试跑订单审批与回查 / Try order approval and readback](https://liangyouyiji.com/help/workflow-formal-run?utm_source=github&utm_medium=owned_repository&utm_campaign=jnbox_first_run#order-review-run)**
 
 [CRM 与 ERP 同任务试点](https://liangyouyiji.com/help/n8n-workflow-platform-comparison#crm-erp-approval-benchmark) · [线索收集 / Lead collection](https://liangyouyiji.com/help/email-collection?utm_source=github&utm_medium=cli_readme&utm_campaign=lead_collection) · [公众号发稿与留言 / WeChat publishing and comments](https://liangyouyiji.com/cases/wechat-official-account?utm_source=github&utm_medium=cli_readme&utm_campaign=wechat_publishing_comments)
 
@@ -17,7 +19,7 @@ Use jnbox to let your AI Agent configure, validate, and troubleshoot business wo
 | [核对两路销售线索怎样合并入账 / Verify a two-source lead ledger](https://liangyouyiji.com/help/data-aggregation-guide?utm_source=github&utm_medium=owned_repository&utm_campaign=first_business_task#verified-multichannel-ledger) · [用表单和邮箱线索试做 / Rehearse a CRM handoff](https://github.com/liangyouyiji-dev/jnbox-skills/blob/704801f4a1105756f9f666c26e0644a13b4fb85e/examples/sales-lead-solution-rehearsal.md#表单和邮箱的询盘怎样交给-crm) · [免注册预览 CSV](https://liangyouyiji.com/product/workbench?utm_source=github&utm_medium=owned_repository&utm_campaign=sales_lead_csv_preview#lead-csv-preview) | 用合成线索核对重复投递、同一联系人和缺项，可自行试做或预约协助配置。 |
 | [下载 Odoo 询盘试跑包](https://liangyouyiji.com/help/odoo-crm-email-intake#rehearse) | 解压查看邮件附件日期冲突、待审结果和导入 CSV，核对重复导入如何回到原商机。 |
 
-[让 Agent 配置订单复核流程 / Try the Agent exercise](https://liangyouyiji.com/help/workflow-formal-run#order-review)
+[先预演 500 元订单复核规则 / Preview the order review rules](https://liangyouyiji.com/help/workflow-formal-run#order-review)
 
 [锦囊匣（Jnbox）官网](https://liangyouyiji.com/) · [产品介绍](https://liangyouyiji.com/product) · [工作台登录](https://jnbox.liangyouyiji.com/login) · [帮助中心 / Documentation](https://liangyouyiji.com/help) · [安装 / Installation](#install) · [Releases](https://github.com/liangyouyiji-dev/jnbox/releases/latest)
 
@@ -40,7 +42,7 @@ Support: support@liangyouyiji.com
 
 1. [免费注册锦囊匣](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fflow%3FagentTask%3Dorder-review)，验证邮箱并创建组织工作区。
 2. 按[安装说明](#install)安装 jnbox，运行 `jnbox install-skill` 后重新打开 Agent 会话。在自己的终端运行 `jnbox login`。使用 7.0.5 或更高版本时，也可运行 `jnbox login --wechat` 扫码授权终端。
-3. 把[订单复核任务](https://liangyouyiji.com/help/workflow-formal-run#order-review)复制给能运行命令的 Agent。它用 jnbox 配置草稿，并用三笔合成订单核对 500 元的复核边界。练习无需授权第三方账号。
+3. 把[订单审批与回查任务](https://liangyouyiji.com/help/workflow-formal-run#order-review-run)交给 Agent。在独立测试工作区确认一笔合成订单，回查同一条记录，再终止第二笔核对原值。演练只访问专用原生表。
 
 ### 用自己的公众号试一篇 / Try a WeChat Official Account draft
 
