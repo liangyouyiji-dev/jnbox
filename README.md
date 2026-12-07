@@ -1,10 +1,10 @@
-# 锦囊匣 · jnbox
+# Jnbox
 
-把业务规则交给 AI Agent，由它通过 `jnbox` 查找可用动作、配置工作流、验证输出和诊断失败。团队在锦囊匣工作台授权账号、核对草稿和运行结果。
+Jnbox 让 AI Agent 把业务数据写入钉钉、CRM 等企业系统，团队在工作台授权并核对结果。
 
-Use jnbox to let your AI Agent configure, validate, and troubleshoot business workflows. Jnbox is the official CLI for 锦囊匣, operated by 杭州亮有一计科技有限公司 (Liang You Yi Ji).
+Jnbox lets AI agents write data to systems such as DingTalk and CRM apps, while teams grant access and verify results in the workbench. The official CLI and signed releases are available here.
 
-[让 Agent 配置订单复核流程 / Try the Agent exercise](https://liangyouyiji.com/help/workflow-formal-run#order-review)
+[试跑订单审批与回查 / Try order approval and readback](https://liangyouyiji.com/help/workflow-formal-run?utm_source=github&utm_medium=owned_repository&utm_campaign=jnbox_first_run#order-review-run)
 
 [官网 / Website](https://liangyouyiji.com) · [帮助中心 / Documentation](https://liangyouyiji.com/help) · [安装 / Installation](#install) · [Releases](https://github.com/liangyouyiji-dev/jnbox/releases/latest)
 
@@ -14,7 +14,7 @@ Support: support@liangyouyiji.com
 
 1. [免费注册锦囊匣](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fflow%3FagentTask%3Dorder-review)，验证邮箱并创建组织工作区。
 2. 按[安装说明](#install)安装 jnbox，运行 `jnbox install-skill` 后重新打开 Agent 会话。在自己的终端运行 `jnbox login`。
-3. 把[订单复核任务](https://liangyouyiji.com/help/workflow-formal-run#order-review)复制给能运行命令的 Agent。它用 jnbox 配置草稿，并用三笔合成订单核对 500 元的复核边界。练习无需授权第三方账号。
+3. 把[订单审批与回查任务](https://liangyouyiji.com/help/workflow-formal-run#order-review-run)交给 Agent。在独立测试工作区确认一笔合成订单并回查原记录，再终止第二笔核对原值。演练仅访问专用原生表。也可先用[分流规则预演](https://liangyouyiji.com/help/workflow-formal-run#order-review)验证 500 元规则。
 
 ## Choosing an Agent execution layer
 
