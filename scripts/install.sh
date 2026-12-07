@@ -89,6 +89,7 @@ detect_platform() {
 }
 
 PLATFORM="$(detect_platform)"
+command -v cosign >/dev/null 2>&1 || err "缺少 Cosign，尚未下载安装包。请先安装 Cosign，或参照官网安装指南选择 Homebrew 或 npm。"
 OS="${PLATFORM%_*}"
 ARCH="${PLATFORM#*_}"
 
@@ -147,7 +148,6 @@ else
   curl -fsSL "${RELEASE_URL}/${CHECKSUM_NAME}.pem" -o "$CERTIFICATE_PATH" || err "下载 checksum 证书失败"
 fi
 
-command -v cosign >/dev/null 2>&1 || err "需要 cosign 验证发布签名，请先安装 cosign"
 info "[3/5] 验证发布者身份和 archive checksum"
 cosign verify-blob \
   --certificate "$CERTIFICATE_PATH" \
