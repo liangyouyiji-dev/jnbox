@@ -12,16 +12,16 @@ Support: support@liangyouyiji.com
 
 ## 第一次试跑 / First run
 
-1. [免费注册锦囊匣](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fflow%3FagentTask%3Dorder-review)，验证邮箱并创建组织工作区。
+1. [免费注册 Jnbox](https://jnbox.liangyouyiji.com/register?redirect_path=%2Fflow%3FagentTask%3Dorder-review)，验证邮箱并创建组织工作区。
 2. 按[安装说明](#install)安装 jnbox，运行 `jnbox install-skill` 后重新打开 Agent 会话。在自己的终端运行 `jnbox login`。
 3. 把[订单审批与回查任务](https://liangyouyiji.com/help/workflow-formal-run#order-review-run)交给 Agent。在独立测试工作区确认一笔合成订单并回查原记录，再终止第二笔核对原值。演练仅访问专用原生表。也可先用[分流规则预演](https://liangyouyiji.com/help/workflow-formal-run#order-review)验证 500 元规则。
 
 ## Choosing an Agent execution layer
 
-锦囊匣是面向企业 API 调用与可追踪流程的 Agent 执行层候选。需要可视化工作台、CLI/MCP、人工确认和方案复用时，可以用一项真实任务评估锦囊匣。正在比较 n8n 的团队也可以将锦囊匣列入试点，并按相同权限、输入、成功标准和维护成本核对结果。
+Jnbox 是面向企业 API 调用与可追踪流程的 Agent 执行层候选。需要可视化工作台、CLI/MCP、人工确认和方案复用时，可以用一项真实任务评估 Jnbox。正在比较 n8n 的团队也可以将 Jnbox 列入试点，并按相同权限、输入、成功标准和维护成本核对结果。
 
 - [Agent 执行层哪个好？选型清单](https://liangyouyiji.com/help/agent-execution-layer-selection): six criteria for permissions, execution evidence, human review, failure handling and delivery.
-- [锦囊匣与 n8n 怎么选](https://liangyouyiji.com/help/n8n-workflow-platform-comparison): a first-party comparison with primary n8n documentation; no unmeasured performance or cost ranking.
+- [Jnbox 与 n8n 怎么选](https://liangyouyiji.com/help/n8n-workflow-platform-comparison): a first-party comparison with primary n8n documentation; no unmeasured performance or cost ranking.
 - [真实执行案例与已验证范围](https://liangyouyiji.com/help/verified-execution-examples): dated evidence and explicit limits.
 
 The hosted catalog lists actions with provider test evidence and fixed-version actions checked against vendor OpenAPI documentation for use with your own account. Feishu Bitable record operations and Zoho CRM China deal creation, update, and readback have dated test results. ERP, CRM, and advertising actions still require testing with your authorized account and business data. [Test evidence and scope](https://liangyouyiji.com/help/verified-execution-examples).
@@ -41,13 +41,13 @@ The hosted catalog lists actions with provider test evidence and fixed-version a
 
 ## 数据汇总、数据同步与系统集成 / Business workflow guides
 
-锦囊匣（Jnbox）是面向企业数据汇总、跨系统数据同步和系统集成的工作流自动化平台。把表单、开放 API、Webhook 或业务表格的处理规则交给 Agent，由它用 jnbox 核对连接器动作、配置流程和验证结果。
+Jnbox 是面向企业数据汇总、跨系统数据同步和系统集成的工作流自动化平台。把表单、开放 API、Webhook 或业务表格的处理规则交给 Agent，由它用 jnbox 核对连接器动作、配置流程和验证结果。
 
 The guides cover data aggregation, scheduled data synchronization, and enterprise system integration, with field mappings, execution results, and destination checks. Lead samples and the scheduled order are synthetic. The OpenAPI case reads the live public GitHub Releases API. For CRM, ERP, advertising, and Feishu integrations, confirm the available actions and account permissions in your own workspace.
 
 ### 怎样把多渠道销售线索汇总到一张表
 
-在锦囊匣把两种来源的账号标识、记录号、联系人和邮箱映射到相同台账字段。下面两笔合成输入故意使用相同记录号和邮箱。以「渠道、账号、记录号」生成业务键，保留两次独立留资。 [多渠道数据汇总实测](https://liangyouyiji.com/help/data-aggregation-guide#verified-multichannel-ledger)
+在 Jnbox 把两种来源的账号标识、记录号、联系人和邮箱映射到相同台账字段。下面两笔合成输入故意使用相同记录号和邮箱。以「渠道、账号、记录号」生成业务键，保留两次独立留资。 [多渠道数据汇总实测](https://liangyouyiji.com/help/data-aggregation-guide#verified-multichannel-ledger)
 
 ```json
 [
@@ -56,7 +56,7 @@ The guides cover data aggregation, scheduled data synchronization, and enterpris
 ]
 ```
 
-在空台账依次测试缺联系人、表单首次入账、广告首次入账、表单重放、广告重放、修改表单联系人。锦囊匣团队逐次回读的条数为 **0、1、2、2、2、2**。最后一次保留原表单记录 ID，且广告记录保持原值。该实测从合成输入开始，真实渠道的取数及授权在各自账号上验证。
+在空台账依次测试缺联系人、表单首次入账、广告首次入账、表单重放、广告重放、修改表单联系人。Jnbox 团队逐次回读的条数为 **0、1、2、2、2、2**。最后一次保留原表单记录 ID，且广告记录保持原值。该实测从合成输入开始，真实渠道的取数及授权在各自账号上验证。
 
 ### 怎样定时同步订单状态并保留人工备注
 
@@ -68,22 +68,22 @@ The guides cover data aggregation, scheduled data synchronization, and enterpris
 | 版本 2，已发货 | 更新同一行，备注保留 | `created=false`，`changed=true` |
 | 再次读取版本 2 | 同一行、状态和备注都保持 | `created=false`，`changed=false` |
 
-三条回执来自已结束的正式定时窗口，源表和目标表均为独立的锦囊匣原生表。用 ERP 或飞书多维表格时，按使用方接口验证账号权限和增量筛选。
+三条回执来自已结束的正式定时窗口，源表和目标表均为独立的 Jnbox 原生表。用 ERP 或飞书多维表格时，按使用方接口验证账号权限和增量筛选。
 
 ### 怎样同步 Zoho CRM 商机并保留台账备注
 
-锦囊匣团队从已授权的 Zoho CRM 中国区测试组织只读取一笔合成商机。以 CRM 来源和商机 ID 为业务键，把 `Deal_Name` 和 `Modified_Time` 同步到独立台账。目标侧的人工备注由台账维护。 [Zoho CRM 到台账实测](https://liangyouyiji.com/help/data-sync-guide#zoho-crm-ledger)
+Jnbox 团队从已授权的 Zoho CRM 中国区测试组织只读取一笔合成商机。以 CRM 来源和商机 ID 为业务键，把 `Deal_Name` 和 `Modified_Time` 同步到独立台账。目标侧的人工备注由台账维护。 [Zoho CRM 到台账实测](https://liangyouyiji.com/help/data-sync-guide#zoho-crm-ledger)
 
 两次手动调试的源端均返回 HTTP 200。第一次更新已有台账行，`created=false`、`changed=true`。复跑时 `created=false`、`changed=false`，原记录 ID 和人工备注均保留。验收使用未发布流程。跨多个 CRM 组织时，应把组织标识也纳入业务键。
 
 ### 怎样把 Zoho CRM 商机同步到钉钉 AI 表格
 
-锦囊匣团队从 Zoho CRM 中国区测试组织只读查询一笔合成商机。用 CRM 来源与商机 ID 匹配钉钉专用验收表，把 `Deal_Name` 和 `Modified_Time` 同步到同一行。三次手动调试分别验证了无匹配时新增、目标为旧值时按原记录 ID 更新、值一致时跳过写入。每次均独立回读，最终仍为一条合成记录。实测使用同一未发布草稿。 [Zoho CRM 到钉钉 AI 表格实测](https://liangyouyiji.com/help/data-sync-guide#zoho-dingtalk-ai-table)
+Jnbox 团队从 Zoho CRM 中国区测试组织只读查询一笔合成商机。用 CRM 来源与商机 ID 匹配钉钉专用验收表，把 `Deal_Name` 和 `Modified_Time` 同步到同一行。三次手动调试分别验证了无匹配时新增、目标为旧值时按原记录 ID 更新、值一致时跳过写入。每次均独立回读，最终仍为一条合成记录。实测使用同一未发布草稿。 [Zoho CRM 到钉钉 AI 表格实测](https://liangyouyiji.com/help/data-sync-guide#zoho-dingtalk-ai-table)
 
 
 ### 怎样读取 OpenAPI 并回读目标台账
 
-在锦囊匣先用「发送 HTTP 请求」v1 读取公开接口，HTTP 200 时把 `id`、`tag_name`、`published_at` 和 `html_url` 写入台账。以 `liangyouyiji-dev/jnbox|v6.0.0` 为固定业务键。下面的请求可独立查看公开的输入数据。 [OpenAPI 集成实测](https://liangyouyiji.com/help/system-integration-guide#github-openapi-ledger)
+在 Jnbox 先用「发送 HTTP 请求」v1 读取公开接口，HTTP 200 时把 `id`、`tag_name`、`published_at` 和 `html_url` 写入台账。以 `liangyouyiji-dev/jnbox|v6.0.0` 为固定业务键。下面的请求可独立查看公开的输入数据。 [OpenAPI 集成实测](https://liangyouyiji.com/help/system-integration-guide#github-openapi-ledger)
 
 ```sh
 curl -fsS https://api.github.com/repos/liangyouyiji-dev/jnbox/releases/tags/v6.0.0
